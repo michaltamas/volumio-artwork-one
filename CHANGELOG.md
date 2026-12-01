@@ -6,6 +6,22 @@ All notable changes to this project are documented here. The format is based on
 
 Versions 1.x and 2.x were published in [volumio-artwork-theme](https://github.com/michaltamas/volumio-artwork-theme).
 
+## [3.2.15] - 2026-12-01
+
+### Changed
+
+- **The Aurora of the ambient display can be seen.** Its colours are now the cover's own (up to three of them: a yellow cover with a red ladder gives yellow and red), all at one brightness, and they lie over the dark veil, not under it, where they were all but lost. Three ovals of light drift on their own paths (23, 31 and 41 seconds) and breathe; at a track change the colours melt into the next cover's. The words keep their contrast: a soft shade lies behind them. Not shown in Full-bleed, where the cover itself is the picture; the Background setting now says when Aurora is not shown and why (it needs Transparency on the display).
+- **One menu button on every cover, on a touch screen**: Albums and Artists tiles, the Music Library, an artist's albums and the pins on Home carry the same quiet button in the same corner. The grid no longer dims its covers to carry bare dots.
+- **Vertical dots everywhere on tiles, rows and pins**, in one size in every list.
+
+### Fixed
+
+- **A select's list was black on black** in the dark theme in Chrome on Windows (the DAC model, the mixer, every list in the settings).
+- **The Music Library's tiles had no menu**, on a phone or on a computer: Play next, Add to playlist, Pin to Home were out of reach in the grid.
+- **A long folder name in a phone's list** takes two lines where the row has nothing else under it, and **the menu shows the whole name** on up to three lines.
+- **A menu cut at its last entry**: one that fits neither below nor above its button now stays whole between the page head and the mini player.
+- **On a touch screen an artist's album tiles had no menu**, and an unseen play button in the cover's corner started the album on a tap meant to open it; the pins on Home had no visible menu on a tablet.
+
 ## [3.2.14] - 2026-11-22
 
 ### Added
