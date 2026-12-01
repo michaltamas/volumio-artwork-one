@@ -53,7 +53,7 @@ export default function BrowseLists({ lists, filter, sortDesc, isArtist, artists
     const rk = key + '|' + String(item.uri || '');
     const u = normUri(item.uri);
     const playing = !!playingUri && u === playingUri;
-    if (asGrid && fileCards) { return <FileCard key={rk} item={item} list={items} itemIndex={ii} hidden={hidden} order={order} playing={playing} paused={playing && paused} />; }
+    if (asGrid && fileCards) { return <FileCard key={rk} item={item} list={items} listIndex={at + li} itemIndex={ii} hidden={hidden} order={order} playing={playing} paused={playing && paused} />; }
     return asGrid
       ? <MusicCard key={rk} item={item} list={items} listIndex={at + li} itemIndex={ii} hidden={hidden} order={order} artistCounts={artistsPage} onMenuOpen={(o) => onMenuOpen(key, o)} />
       : <MusicRow key={rk} item={item} list={items} listIndex={at + li} itemIndex={ii} hidden={hidden} order={order} playing={playing} paused={playing && paused} fav={!!fav[u]} active={activeMenu === key} onMenuOpen={(o) => onMenuOpen(key, o)} />;

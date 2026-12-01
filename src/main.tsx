@@ -42,6 +42,7 @@ import './core/store/sleep';
 import './core/store/stopAfter';
 import './core/tooltips';
 import './core/marquee';
+import { useTheme } from './core/store/theme';
 import { useAmbient } from './core/store/ambient';
 import './core/store/settings';
 import './core/store/uiSettings';
@@ -50,7 +51,7 @@ import { useConnection } from './core/store/connection';
 import socket from './core/socket';
 
 // the stores, for the headless checks that drive both builds through the same pages
-(window as any).aw = { browse: useBrowse, player: usePlayer, ui: useUi, lyrics: useLyrics, modal: useModal, settings: useSettings, uiSettings: useUiSettings, ambient: useAmbient, auth: useAuth, localPlayback: useLocalPlayback, localAudio: audioStatus, localMuted: audioMuted, connection: useConnection, socket };
+(window as any).aw = { browse: useBrowse, player: usePlayer, ui: useUi, lyrics: useLyrics, modal: useModal, settings: useSettings, uiSettings: useUiSettings, ambient: useAmbient, theme: useTheme, auth: useAuth, localPlayback: useLocalPlayback, localAudio: audioStatus, localMuted: audioMuted, connection: useConnection, socket };
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

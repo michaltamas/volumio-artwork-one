@@ -30,6 +30,9 @@ html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; font-family: var(--font-ui); font-size: 14px; line-height: 1.42857; color: var(--ink-1); background: var(--ground); -webkit-font-smoothing: antialiased; overflow: hidden; }
 h1, h2, h3, h4, p { margin: 0; font-weight: inherit; }
 button, input, optgroup, select, textarea { color: inherit; font: inherit; margin: 0; }
+/* a select's list is drawn by the browser: on Windows, Linux and Android it takes the option's own colours, and a dark
+   text alone was unreadable on the dark list a dark page gets. The pair is the theme's, so the list is dark or light with it */
+body#artwork select option, body#artwork select optgroup { color: var(--ink-1); background-color: var(--ground); }
 img { border: 0; vertical-align: middle; }   /* the inherited frame aligns inline images to the middle */
 a { color: inherit; text-decoration: none; }
 ul { margin: 0; padding: 0; list-style: none; }

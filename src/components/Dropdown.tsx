@@ -1,7 +1,7 @@
 /**
  * A small menu hanging from a button, placed where it fits when it opens: toward the free
- * side, below the button when there is room above the mini player, else above it, never
- * under the sticky page head. Closes on a tap outside, on Escape, or after a choice.
+ * side, below the button when there is room above the mini player, else above it, else whole
+ * between the two, never under the sticky page head. Closes on a tap outside, on Escape, or after a choice.
  */
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 
@@ -34,8 +34,10 @@ function place(root: HTMLElement) {
   let top: number, maxH = 0;
   if (h <= below) { top = a.bottom + GAP; }
   else if (h <= above) { top = a.top - GAP - h; }
-  else if (below >= above) { top = a.bottom + GAP; maxH = below; }
-  else { top = ceiling; maxH = above; }
+  // no room on either side of the button: whole between the page head and the mini player, over its own row if it must —
+  // a menu cut at its last entry reads as the end of the menu. Only one taller than all that room scrolls
+  else if (h <= floor - ceiling) { top = floor - h; }
+  else { top = ceiling; maxH = floor - ceiling; }
   const op = menu.offsetParent as HTMLElement, o = op.getBoundingClientRect();
   s.margin = '0'; s.right = 'auto'; s.bottom = 'auto';
   s.left = Math.round(left - o.left - op.clientLeft + op.scrollLeft) + 'px';

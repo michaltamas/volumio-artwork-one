@@ -34,7 +34,7 @@ body#artwork .aw-zones { padding: 0 var(--pad-screen) 48px; color: var(--ink-1);
   .aw-zone__act { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
   .aw-zone__btn { height: 34px; padding: 0 15px; border-radius: 17px; border: 1px solid var(--fill-16); background: transparent; color: var(--ink-2); font-size: 13px; font-weight: 500; cursor: pointer; font-family: var(--font-ui);
     &:hover { background: var(--fill-06); } &:focus-visible { outline: 2px solid var(--ink-1); outline-offset: 2px; } }
-  .aw-zone__group { appearance: none; -webkit-appearance: none; padding-right: 15px; option { color: var(--on-ink); } }
+  .aw-zone__group { appearance: none; -webkit-appearance: none; padding-right: 15px; }
 }
 
 /* a narrower window (a tablet upright, a phone on its side): the columns share the width instead of overflowing it */

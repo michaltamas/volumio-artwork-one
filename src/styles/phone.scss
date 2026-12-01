@@ -166,7 +166,7 @@
   body#artwork #artwork-home { padding: 0 20px calc(var(--mini-h) + 20px); min-height: 100%; }
   body#artwork #artwork-home .aw-tab, body#artwork #artwork-home .aw-search-key { display: none; }
   body#artwork #artwork-home .home-pins-edit { display: none; }
-  body#artwork #artwork-home .home-pin__more { opacity: 1; width: 28px; height: 28px; }
+  body#artwork #artwork-home .home-pin__more { opacity: 1; background: var(--fill-10); }
   body#artwork #artwork-home .aw-search { flex: 1; width: auto; margin-left: 0; height: 44px; border-radius: 22px; padding: 0 14px; gap: 9px; background: var(--fill-09); border: 1px solid var(--fill-12); }
   /* Continue: the label on a line of its own, then the cover with, beside it, what it is, whose, and Resume */
   body#artwork #artwork-home .home-eyebrow--row { display: block; margin-top: 24px; font-size: 11px; letter-spacing: .18em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -256,6 +256,13 @@
   body#artwork .aw-fcards .aw-fcard__text { gap: 2px; min-height: 32px; }
   body#artwork .aw-fcards .aw-fcard__sub { font-size: 12px; line-height: 1.2; color: var(--ink-55); }
   body#artwork .aw-fcards .aw-fcard.aw-playing .aw-fcard__glyph { background: var(--fill-12); }
+  /* the tile's ⋯ in its corner, always there — a phone has no hover. On a tile without a cover it is the three dots alone;
+     the card's quiet fill (browse.scss) comes under a finger and while the menu is open, and stays on a cover, where bare dots would be lost */
+  body#artwork .aw-fcards .aw-fcard:has(.aw-fcard__menu) { padding: 0; }
+  body#artwork .aw-fcards .aw-fcard__menu { top: 8px; right: 8px; bottom: auto; display: block;
+    .action-btn { width: 30px; height: 30px; background: transparent; opacity: 1; &:active { background: var(--fill-10); } }   // 30px, as on every cover
+    .hamburgerMenu.open .action-btn { background: var(--fill-10); } }
+  body#artwork .aw-fcards .aw-fcard--art .aw-fcard__menu .action-btn { background: var(--fill-10); }
   body#artwork .aw-browse .aw-card-sub { font-family: var(--font-mono); font-size: 10px; color: var(--ink-55); margin: 0; }
   body#artwork .aw-browse .aw-card-meta, body#artwork .aw-browse .aw-card-chev, body#artwork .aw-browse .aw-source-chev, body#artwork .aw-linkcards .aw-linkcard__chev { display: none; }
   body#artwork .aw-browse .aw-sources-head { margin-top: 22px; }

@@ -228,21 +228,44 @@ body#artwork .aw-amb__sleep { position: absolute; right: clamp(36px, 5vw, 96px);
   .material-symbols-rounded { font-size: calc(clamp(17px, 2.2vh, 22px) * var(--amb-ts)); color: var(--amb-ink-3); } .mono { font-size: calc(clamp(11px, 1.3vh, 14px) * var(--amb-ts)); letter-spacing: .14em; color: var(--amb-ink); } }
 body#artwork .aw-amb.is-night .aw-amb__sleep { display: none; }
 
-/* --- the aurora: three soft colours from the cover, drifting behind it ----------------------
-   Radial gradients moved by transform only (no blur filter to redraw): a Raspberry Pi keeps up.
-   They rest with the music (is-paused), and stay away where motion is reduced. */
+/* --- the aurora: the cover's own three colours (palette.ts), drifting over the veil --------
+   Over the veil, not under it: under 44–84 % of black the colours were four steps of 255 from no
+   aurora at all. Three long ovals of light, each on its own path of four turns and its own period
+   (23, 31 and 41 s: the three meet again after eight hours), each breathing at its own pace — the
+   picture never repeats while anyone watches, and nothing in it hurries. Transform and opacity
+   only (no blur filter to redraw): a Raspberry Pi keeps up. The colours melt into the next cover's
+   over three seconds where the browser can animate a registered colour, and change at once where
+   it cannot. They rest with the music (is-paused), and stay away where motion is reduced.
+   The words keep their ground: every colour comes at one luminance (palette.ts) and a soft shade
+   lies over the light where the text stands. Measured on six covers at four moments: the title is
+   never under 6.3:1 against the brightest of what is behind it (it was 4.6:1 over a yellow cover
+   before, with an aurora nobody could see). */
+@property --au-c1 { syntax: '<color>'; inherits: true; initial-value: hsl(210 78% 56%); }
+@property --au-c2 { syntax: '<color>'; inherits: true; initial-value: hsl(250 78% 56%); }
+@property --au-c3 { syntax: '<color>'; inherits: true; initial-value: hsl(175 78% 56%); }
 body#artwork .aw-amb__aurora { position: absolute; inset: 0; overflow: hidden; pointer-events: none;
-  i { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; will-change: transform; mix-blend-mode: screen; opacity: .6;
-    background: radial-gradient(closest-side, hsl(var(--art-h, 210) 70% 52% / .9), hsl(var(--art-h, 210) 70% 52% / 0) 70%); }
-  i:nth-child(1) { left: -20vmax; top: -25vmax; animation: aw-aurora-a 52s ease-in-out infinite alternate; }
-  i:nth-child(2) { right: -25vmax; top: -10vmax; animation: aw-aurora-b 67s ease-in-out infinite alternate;
-    background: radial-gradient(closest-side, hsl(calc(var(--art-h, 210) + 40) 70% 50% / .9), hsl(calc(var(--art-h, 210) + 40) 70% 50% / 0) 70%); }
-  i:nth-child(3) { left: 10vmax; bottom: -35vmax; animation: aw-aurora-c 81s ease-in-out infinite alternate;
-    background: radial-gradient(closest-side, hsl(calc(var(--art-h, 210) - 35) 65% 48% / .9), hsl(calc(var(--art-h, 210) - 35) 65% 48% / 0) 70%); }
+  --au-c1: var(--au-1, hsl(210 78% 56%)); --au-c2: var(--au-2, hsl(250 78% 56%)); --au-c3: var(--au-3, hsl(175 78% 56%));
+  transition: --au-c1 3s ease, --au-c2 3s ease, --au-c3 3s ease;
+  i { position: absolute; border-radius: 50%; will-change: transform, opacity; mix-blend-mode: screen; }
+  i:nth-child(1) { width: 78vmax; height: 52vmax; left: -22vmax; top: -24vmax; background: radial-gradient(closest-side, var(--au-c1), transparent 72%);
+    animation: aw-aurora-a 41s ease-in-out infinite, aw-aurora-breath 13s ease-in-out infinite alternate; }
+  i:nth-child(2) { width: 60vmax; height: 84vmax; right: -24vmax; top: -6vmax; background: radial-gradient(closest-side, var(--au-c2), transparent 72%);
+    animation: aw-aurora-b 31s ease-in-out infinite, aw-aurora-breath 17s ease-in-out -6s infinite alternate; }
+  i:nth-child(3) { width: 92vmax; height: 50vmax; left: 6vmax; bottom: -30vmax; background: radial-gradient(closest-side, var(--au-c3), transparent 72%);
+    animation: aw-aurora-c 23s ease-in-out infinite, aw-aurora-breath 11s ease-in-out -3s infinite alternate; }
+  /* the words keep their ground: a soft shade over the light where the text stands (the right half beside the cover; the clock's column) */
+  &::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 44% 50% at 72% 46%, var(--amb-au-shade) 0%, transparent 100%); }
   &.is-paused i { animation-play-state: paused; } }
+body#artwork .aw-amb { --amb-au-shade: rgba(6, 8, 10, .5); }
+:root[data-aw-theme="light"] body#artwork .aw-amb, html.aw-is-light body#artwork .aw-amb { --amb-au-shade: rgba(250, 248, 245, .55); }
 /* the light theme: paper takes the colours by multiplying, lighter and fainter */
-:root[data-aw-theme="light"] body#artwork .aw-amb__aurora i, html.aw-is-light body#artwork .aw-amb__aurora i { mix-blend-mode: multiply; opacity: .35; }
-@keyframes aw-aurora-a { from { transform: translate(0, 0) scale(1); } to { transform: translate(30vmax, 18vmax) scale(1.15); } }
-@keyframes aw-aurora-b { from { transform: translate(0, 0) scale(1.1); } to { transform: translate(-28vmax, 22vmax) scale(.9); } }
-@keyframes aw-aurora-c { from { transform: translate(0, 0) scale(.95); } to { transform: translate(22vmax, -26vmax) scale(1.2); } }
+:root[data-aw-theme="light"] body#artwork .aw-amb__aurora i, html.aw-is-light body#artwork .aw-amb__aurora i { mix-blend-mode: multiply; animation-name: aw-aurora-a, aw-aurora-breath-light; }
+:root[data-aw-theme="light"] body#artwork .aw-amb__aurora i:nth-child(2), html.aw-is-light body#artwork .aw-amb__aurora i:nth-child(2) { animation-name: aw-aurora-b, aw-aurora-breath-light; }
+:root[data-aw-theme="light"] body#artwork .aw-amb__aurora i:nth-child(3), html.aw-is-light body#artwork .aw-amb__aurora i:nth-child(3) { animation-name: aw-aurora-c, aw-aurora-breath-light; }
+/* each path closes on itself: four turns, a slow roll and a swell on the way */
+@keyframes aw-aurora-a { 0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); } 27% { transform: translate(26vmax, 8vmax) rotate(24deg) scale(1.18); } 55% { transform: translate(14vmax, 26vmax) rotate(-14deg) scale(.92); } 80% { transform: translate(-6vmax, 12vmax) rotate(10deg) scale(1.1); } }
+@keyframes aw-aurora-b { 0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1.05); } 24% { transform: translate(-18vmax, 14vmax) rotate(-22deg) scale(.9); } 52% { transform: translate(-30vmax, -2vmax) rotate(16deg) scale(1.16); } 78% { transform: translate(-8vmax, -12vmax) rotate(-8deg) scale(1); } }
+@keyframes aw-aurora-c { 0%, 100% { transform: translate(0, 0) rotate(0deg) scale(.96); } 30% { transform: translate(20vmax, -14vmax) rotate(14deg) scale(1.14); } 58% { transform: translate(-16vmax, -22vmax) rotate(-18deg) scale(1.04); } 82% { transform: translate(-24vmax, -4vmax) rotate(6deg) scale(.9); } }
+@keyframes aw-aurora-breath { from { opacity: .3; } to { opacity: .5; } }
+@keyframes aw-aurora-breath-light { from { opacity: .22; } to { opacity: .38; } }
 @media (prefers-reduced-motion: reduce) { body#artwork .aw-amb__aurora i { animation: none; } }

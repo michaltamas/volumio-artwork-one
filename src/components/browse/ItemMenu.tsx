@@ -73,8 +73,8 @@ export function MenuHead({ item }: { item: BrowseItem }) {
 }
 
 // the ⋯ button with its menu; the entries are built when it opens (queue length, pins, favourites change)
-export default function ItemMenu({ item, id, toggleClass, glyph, onOpenChange }: { item: BrowseItem; id?: string; toggleClass?: string; glyph?: string; onOpenChange?: (open: boolean) => void }) {
+export default function ItemMenu({ item, id, toggleClass, onOpenChange }: { item: BrowseItem; id?: string; toggleClass?: string; onOpenChange?: (open: boolean) => void }) {
   return (
-    <Dropdown toggleId={id} toggleClass={toggleClass} toggle={<Icon name={glyph || 'more_vert'} />} header={<MenuHead item={item} />} entries={menuEntries(item)} onOpenChange={onOpenChange} />
+    <Dropdown toggleId={id} toggleClass={toggleClass} toggle={<Icon name="more_vert" />} header={<MenuHead item={item} />} entries={menuEntries(item)} onOpenChange={onOpenChange} />
   );
 }

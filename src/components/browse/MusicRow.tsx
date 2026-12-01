@@ -70,7 +70,7 @@ export default function MusicRow({ item, list, listIndex, itemIndex, hidden, ord
         </div>
         <div className={'item__duration' + (!item.duration ? ' hidden' : '')}><QualityPill item={item} />{A.timeFormat(item.duration || 0)}</div>
         <div className={'item__actions' + (noMenu ? ' hidden' : '')} onClick={stop}>
-          <ItemMenu item={item} id={`hamburgerMenuBtn-${listIndex}-${itemIndex}`} glyph={artistsPage ? 'more_horiz' : 'more_vert'} onOpenChange={onMenuOpen} />
+          <ItemMenu item={item} id={`hamburgerMenuBtn-${listIndex}-${itemIndex}`} onOpenChange={onMenuOpen} />
         </div>
       </div>
     </div>

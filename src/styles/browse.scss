@@ -77,7 +77,7 @@ img.music-card__extension.tagrow { display: inline; height: 18px; }
 .item__duration { padding: 0 8px; min-width: 64px; }
 .item__actions { padding-right: 8px; .action-btn { padding: 0 8px; cursor: pointer; }
   /* the base glyph was a 15px FontAwesome ellipsis-v, 3.2px wide: the Material dots keep that layout box and overflow it */
-  .action-btn .material-symbols-rounded { display: inline-block; width: 3.2px; height: 15px; line-height: 15px; font-size: 15px; text-align: center; overflow: visible; vertical-align: top; } }
+  .action-btn .material-symbols-rounded { display: inline-block; width: 3.2px; height: 20px; line-height: 20px; font-size: 20px; text-align: center; overflow: visible; vertical-align: top; } }
 /* the inherited theme paints the browse chrome white; children set their own ink */
 #browse { color: #fff; }
 label.aw-search, label.aw-filter { color: var(--ink-2); }
@@ -108,6 +108,7 @@ body#artwork .music-item .item__title { color: var(--ink-1); font-size: 16px; fo
 body#artwork .music-item .item__album, body#artwork .music-item .item__artist { color: var(--ink-dim); font-size: 14px; }
 body#artwork .music-item .item__duration { color: var(--ink-dim); font-family: var(--font-mono); font-size: 13px; }
 body#artwork .music-item .item__favorite .material-symbols-rounded, body#artwork .music-item .item__actions .material-symbols-rounded { color: var(--ink-3); font-size: 15px; }
+body#artwork .music-item .item__actions .material-symbols-rounded { font-size: 20px; }   /* the ⋮ is 20px in every list, as in the album's rows and the queue's */
 body#artwork .music-item .item__favorite .material-symbols-rounded:hover, body#artwork .music-item .item__actions .material-symbols-rounded:hover { color: var(--ink-1); }
 body#artwork .music-item { display: flex; align-items: center; gap: 14px; padding: 8px 14px; border-radius: var(--r-panel); min-height: 52px; transition: background .15s ease; &:hover { background: var(--fill-06); } }
 body#artwork #browse.browsing-album .album__tracks .item__album, body#artwork #browse.browsing-album .album__tracks .item__artist, body#artwork #browse.browsing-album .album__tracks .item__info__separator { display: none; }
@@ -312,8 +313,6 @@ body#artwork #browse.browsing-artists .main__list { padding-top: 0; }
 .aw-alpha { position: fixed; right: 14px; top: calc(50% - 49px); transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 1px; z-index: 2;
   button { background: transparent; border: 0; padding: 1px 5px; font: inherit; font-size: 10px; line-height: 1.35; letter-spacing: .04em; color: var(--ink-dim); cursor: pointer;
     &:hover, &.active { color: var(--ink); } &.active { font-weight: 700; } &:focus-visible { outline: 2px solid var(--ink-1); outline-offset: 1px; border-radius: 4px; } } }
-/* the artists' rows show horizontal dots (the theme swapped the glyph): 12px wide in a 20px line */
-body#artwork #browse.browsing-artists .music-item .item__actions .action-btn .material-symbols-rounded { font-size: 15px; width: 12px; height: 20px; line-height: 20px; vertical-align: top; }
 
 /* ============ album page track rows (mockup 2c) ============ */
 @keyframes aw-eq { 0%, 100% { height: 4px; } 50% { height: 13px; } }
@@ -354,7 +353,7 @@ body#artwork #browse.browsing-search .music-item {
     .item__favorite-heart .material-symbols-rounded { display: flex; align-items: center; justify-content: center; height: 20px; font-size: 0; color: var(--ink-faint); margin: 0;
       &::before { content: 'favorite'; font-family: 'Material Symbols Rounded'; font-size: 20px; font-weight: 400; line-height: 1; } }
     &:hover .material-symbols-rounded { color: var(--ink); } }
-  .item__actions { order: 4; .material-symbols-rounded { color: var(--ink-faint); font-size: 15px; } }
+  .item__actions { order: 4; .material-symbols-rounded { color: var(--ink-faint); font-size: 20px; } }
   &.aw-fav .item__favorite .item__favorite-heart .material-symbols-rounded { color: var(--ink);
     &::before { content: ''; display: block; width: 20px; height: 20px; background: no-repeat center / 20px 20px $aw-heart; filter: invert(var(--icon-invert, 0)); } }
   &:not(.aw-playing):hover, &:not(.aw-playing).aw-active { background: var(--row-hover); border-radius: 11px; &::after { display: none; } .item__number { visibility: hidden; } .item__play { display: block; } }
@@ -437,7 +436,8 @@ body#artwork .hamburgerMenu ul.dropdown-menu.buttonsGroup {
   .aw-menu__head { display: flex; align-items: center; gap: 12px; padding: 10px 14px 12px;
     img { width: 36px; height: 36px; border-radius: 5px; object-fit: cover; flex: none; }
     .aw-menu__head-text { min-width: 0; }
-    .aw-menu__title { font-size: 14px; font-weight: 600; color: var(--ink-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    /* a long name (a folder's "Artist - Year - Album") is read here in full: up to three lines, the list itself keeps its rows */
+    .aw-menu__title { font-size: 14px; font-weight: 600; line-height: 1.3; color: var(--ink-1); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; }
     .aw-menu__sub { font-size: 10px; letter-spacing: .08em; color: var(--ink-muted); margin-top: 2px; } }
 }
 body#artwork #browse.browsing-album .music-item.aw-fav .item__favorite .item__favorite-heart .material-symbols-rounded { color: var(--ink);
@@ -523,6 +523,8 @@ body#artwork #browse.browsing-artist .music-item {
     .play-btn { width: 26px; height: 100%; padding: 0; margin: 0; background: transparent; border: 0; display: grid; place-items: center; .play-btn__icon { font-size: 22px; color: var(--ink); margin: 0; padding: 0; } } }
   &:hover .item__play, &.aw-active .item__play { opacity: 1; }
   &:hover .item__number, &.aw-active .item__number { visibility: hidden; }
+  /* a touch screen has no hover: the unseen button took the taps of the number's place — a tap on the row plays there */
+  @media (hover: none) { .item__play { display: none; } &:hover .item__number, &.aw-active .item__number { visibility: visible; } }
   .item__info { display: flex; align-items: center; gap: 20px; flex: 1; min-width: 0; }
   .item__title { width: 290px; flex: none; min-width: 0; font-size: 15px; font-weight: 500; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .item__album { flex: 1; min-width: 0; display: block; font-size: 14px; color: var(--ink-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -581,6 +583,9 @@ body#artwork .aw-listhead { flex-wrap: wrap; row-gap: 10px; }
 @media (max-width: 700px) {
   body#artwork #browse:not(.browsing-album):not(.browsing-artist) .music-item .item__info { display: flex !important; flex-wrap: wrap; align-content: center; gap: 2px 0; min-width: 0; }
   body#artwork #browse:not(.browsing-album):not(.browsing-artist) .music-item .item__title { flex: 0 0 100%; order: 0; width: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* a row with nothing under its name (a folder, a genre, an untagged file) has the room for a second line of it: a long
+     folder name is cut at its end, the part that tells one album from the next. The row keeps its height */
+  body#artwork #browse:not(.browsing-album):not(.browsing-artist):not(.browsing-artists) .music-item .item__title.item__title__full { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; margin-block: -4px; }   /* two lines inside the shortest row (56px); a single line sits where it sat */
   body#artwork #browse:not(.browsing-album):not(.browsing-artist) .music-item .item__artist { order: 1; }
   body#artwork #browse:not(.browsing-album):not(.browsing-artist) .music-item .item__info__separator { order: 2; display: block; margin: 0 6px; }
   body#artwork #browse:not(.browsing-album):not(.browsing-artist) .music-item .item__album { order: 3; }
@@ -779,6 +784,10 @@ body#artwork .aw-head--home .aw-scope .aw-scope__btn { height: 38px; border-radi
 }
 /* the artist page: a picture the service cannot serve gives way to a glyph; the similar artists are round tiles without play or menu */
 body#artwork .aw-artist__img--glyph { display: grid; place-items: center; color: var(--ink-dim); .material-symbols-rounded { font-size: 48px; } }
+/* a touch screen has no hover: the tile's ⋯ is always there, in the file card's quiet dress on a cover. The play button sat
+   unseen in the cover's corner and played the album on a tap meant to open it: there, playing is in the menu and on the
+   album's page (as on the grid's tiles, head.scss) */
+@media (hover: none) { body#artwork .aw-artist-album { .aw-artist-album__more, .hamburgerMenu .action-btn { opacity: 1; background: var(--fill-10); } .aw-artist-album__play { display: none; } } }
 body#artwork .aw-artist-album--artist { .aw-artist-album__cover, .aw-artist-album__cover img { border-radius: 50%; } .aw-artist-album__title { text-align: center; } }
 
 /* ============ the list pages after the Tidal mockup (volumio-tidal.html): the head's pill, crumbs and back; the title row with
@@ -849,6 +858,17 @@ body#artwork .aw-fcard { display: grid; grid-template-columns: 60px minmax(0, 1f
   &--file .aw-fcard__name { -webkit-line-clamp: 1; }
   &.aw-playing .aw-fcard__name { font-weight: 700; color: var(--ink); }
   &__sub { font-size: 13px; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
+/* the card's ⋯ (the row's menu: play next, add to a playlist, pin…) at its right end, the words kept clear of it. It comes
+   with the pointer, the keyboard or its open menu; a touch screen has no hover, so there it is always */
+body#artwork .aw-fcard { position: relative;
+  &:has(.aw-fcard__menu) { padding-right: 46px; }
+  &.is-menu-open, &:has(.dropdown.open) { z-index: 6; }
+  &__menu { position: absolute; top: 0; bottom: 0; right: 8px; display: grid; align-items: center;
+    .action-btn { width: 32px; height: 32px; padding: 0; margin: 0; border: 0; border-radius: 9px; background: transparent; color: var(--ink-3); display: grid; place-items: center; cursor: pointer; opacity: 0; transition: opacity .15s ease, background .15s ease;
+      &:hover { background: var(--fill-10); color: var(--ink-1); } &:focus-visible { outline: 2px solid var(--ink-1); outline-offset: 1px; }
+      .material-symbols-rounded { font-size: 19px; } } }
+  &:hover .aw-fcard__menu .action-btn, &:focus-within .aw-fcard__menu .action-btn, .hamburgerMenu.open .action-btn { opacity: 1; } }
+@media (hover: none) { body#artwork .aw-fcard__menu .action-btn { opacity: 1; } }
 @media (max-width: 1499px) { body#artwork .aw-fcards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 1099px) { body#artwork .aw-fcards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 699px) {

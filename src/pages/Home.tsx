@@ -124,7 +124,7 @@ export default function Home() {
                     <div className="music-card__header">
                       {art ? <img className="music-card__img" src={art} alt="" onError={(e) => { const img = e.currentTarget as HTMLImageElement; img.style.display = 'none'; (img.nextElementSibling as HTMLElement).style.display = 'grid'; }} /> : null}
                       <div className="home-pin__glyph" style={{ display: art ? 'none' : 'grid' }}><Icon name={pinGlyph(p)} /></div>
-                      <Dropdown className="home-pin__menu" toggleClass="home-pin__more" toggle={<Icon name="more_horiz" />}
+                      <Dropdown className="home-pin__menu" toggleClass="home-pin__more" toggle={<Icon name="more_vert" />}
                         entries={[{ icon: station ? 'play_arrow' : 'open_in_new', label: station ? 'Play' : 'Open', onClick: () => openPin(p) }, { label: '-', onClick: () => {} }, { icon: 'push_pin', label: 'Unpin', danger: true, onClick: () => usePins.getState().unpin(p) }]} />
                     </div>
                     <div className="music-card__info"><div className="music-card__label" title={p.title}>{p.title}</div></div>

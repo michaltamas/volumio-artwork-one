@@ -35,5 +35,7 @@ body#artwork #artwork-home {
   .home-pin__more { width: 30px; height: 30px; border-radius: 9px; border: 0; padding: 0; display: grid; place-items: center; background: rgba(8, 10, 13, .55); color: #fff; cursor: pointer; opacity: 0; transition: opacity .15s ease;
     .material-symbols-rounded { font-size: 19px; } }
   .home-pin__menu.open .home-pin__more, .is-editing .home-pin__more { opacity: 1; }
+  /* a touch screen has no hover to bring it up (a tablet's pins had a button nobody saw): always there, the quiet button of every cover */
+  @media (hover: none) { .home-pin__more { opacity: 1; background: var(--fill-10); } }
   .home-pin__menu .dropdown-menu { right: 0; left: auto; top: 100%; margin-top: 6px; }
 }

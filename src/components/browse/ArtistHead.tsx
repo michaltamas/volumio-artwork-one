@@ -127,7 +127,7 @@ export default function ArtistHead({ filter, onFilter, showAll, onShowAll, newes
                       <img src={albumart(a.item.albumart)} alt="" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />
                       <div className="aw-artist-album__overlay" aria-hidden="true" />
                       <div className="aw-artist-album__actions" onClick={(e) => e.stopPropagation()}>
-                        <ItemMenu item={a.item} id={`hamburgerMenuBtn-${a.listIndex}-${a.itemIndex}`} toggleClass="ghost-btn action-btn aw-artist-album__more" glyph="more_horiz" onOpenChange={(o) => { setOpenMenu(o ? a.listIndex + ':' + a.itemIndex : null); if (onMenuOpen) { onMenuOpen(a.listIndex + ':' + a.itemIndex, o); } }} />
+                        <ItemMenu item={a.item} id={`hamburgerMenuBtn-${a.listIndex}-${a.itemIndex}`} toggleClass="ghost-btn action-btn aw-artist-album__more" onOpenChange={(o) => { setOpenMenu(o ? a.listIndex + ':' + a.itemIndex : null); if (onMenuOpen) { onMenuOpen(a.listIndex + ':' + a.itemIndex, o); } }} />
                       </div>
                       <button type="button" className="aw-artist-album__play" onClick={(e) => { e.stopPropagation(); A.playRendered(a.item, list, a.itemIndex); }} aria-label="Play"><Icon name="play_arrow" /></button>
                     </div>
